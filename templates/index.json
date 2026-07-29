@@ -273,10 +273,44 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "tabbed_product_carousel_1": {
+      "type": "tabbed-product-carousel",
+      "blocks": {
+        "tab_men": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Bestsellers for Men",
+            "view_all_text": "Shop All Men"
+          }
+        },
+        "tab_women": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Bestsellers for Women",
+            "view_all_text": "Shop All Women"
+          }
+        },
+        "tab_kids": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Kids",
+            "view_all_text": "Shop All Kids"
+          }
+        }
+      },
+      "block_order": ["tab_men", "tab_women", "tab_kids"],
+      "settings": {
+        "heading": "Shop Our Favorites",
+        "max_products": 8,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
     }
   },
   "order": [
     "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "product_list_fa6P9H",
+    "tabbed_product_carousel_1"
   ]
 }
