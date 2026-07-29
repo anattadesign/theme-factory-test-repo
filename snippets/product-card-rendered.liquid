@@ -1,0 +1,92 @@
+{%- doc -%}
+  Renders a standalone product card for the tabbed product carousel section.
+  Does not require a block context — accepts only a product object.
+
+  @param {object} product - Shopify product object. Pass blank for a placeholder card.
+
+  @example
+  {% render 'product-card-rendered', product: product %}
+{%- enddoc -%}
+
+{%- liquid
+  assign card_product = product
+  assign card_available = false
+  if card_product != blank
+    assign card_available = true
+  endif
+  assign on_sale = false
+  if card_available and card_product.compare_at_price > card_product.price
+    assign on_sale = true
+  endif
+  assign card_alt = ''
+  if card_available and card_product.featured_media != blank
+    assign card_alt = card_product.featured_media.alt | default: card_product.title
+  endif
+  assign sizes_val = '(min-width: 750px) 328px, 160px'
+-%}
+
+<div class="tpc-card">
+  <div class="tpc-card__image-wrap">
+    <div class="tpc-card__gallery">
+      {%- if card_available and card_product.featured_media != blank -%}
+        {{
+          card_product.featured_media
+          | image_url: width: 656
+          | image_tag:
+            loading: 'lazy',
+            alt: card_alt,
+            widths: '160,328,656',
+            sizes: sizes_val,
+            class: 'tpc-card__image'
+        }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'tpc-card__image tpc-card__image--placeholder' }}
+      {%- endif -%}
+    </div>
+    <div class="tpc-card__scroller" aria-hidden="true">
+      <div class="tpc-card__scroller-track">
+        <div class="tpc-card__scroller-indicator"></div>
+      </div>
+    </div>
+    <button class="tpc-card__heart" aria-label="Add to wishlist" type="button">
+      <img
+        src="{{ 'heart-default.svg' | asset_url }}"
+        alt=""
+        width="24"
+        height="24"
+        style="width:24px;height:24px"
+        loading="lazy"
+        aria-hidden="true"
+      >
+    </button>
+  </div>
+  <div class="tpc-card__content">
+    <div class="tpc-card__top">
+      <div class="tpc-card__ratings">
+        <img
+          src="{{ 'stars-4.svg' | asset_url }}"
+          alt="Product rating"
+          width="66"
+          height="10"
+          style="width:66px;height:10px"
+          loading="lazy"
+        >
+        <span class="tpc-card__review-count">496</span>
+      </div>
+      <div class="tpc-card__product-info">
+        <p class="tpc-card__title">{{ card_product.title | default: 'Product title' }}</p>
+        {%- if card_available and card_product.vendor != blank -%}
+          <p class="tpc-card__vendor">{{ card_product.vendor }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="tpc-card__pricing">
+      {%- if on_sale -%}
+        <span class="tpc-card__price tpc-card__price--sale">{% render 'format-price', price: card_product.price %}</span>
+        <span class="tpc-card__price tpc-card__price--compare">{% render 'format-price', price: card_product.compare_at_price %}</span>
+      {%- else -%}
+        <span class="tpc-card__price">{% render 'format-price', price: card_product.price %}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
